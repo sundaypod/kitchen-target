@@ -1,0 +1,6 @@
+- name: openai/mlx-community/Qwen2.5-Coder-7B-Instruct-4bit
+  edit_format: whole
+  use_repo_map: false
+  max_input_tokens: 24576
+  max_output_tokens: 8192
+  streaming: false
