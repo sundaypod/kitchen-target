@@ -1,0 +1,9 @@
+{
+  "slug": "kitchen-engine",
+  "description": "A chat-based engine for processing orders using LLMs, integrated with Google Chat.",
+  "system_packages": [],
+  "setup_commands": [
+    "pip install google-auth google-api-python-client"
+  ],
+  "preview_command": ""
+}
