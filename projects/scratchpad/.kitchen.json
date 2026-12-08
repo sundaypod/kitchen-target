@@ -1,0 +1,6 @@
+{
+  "slug": "scratchpad",
+  "description": "Default workspace for one-off scripts, quick utilities, and throwaway tasks",
+  "system_packages": [],
+  "setup_commands": []
+}
