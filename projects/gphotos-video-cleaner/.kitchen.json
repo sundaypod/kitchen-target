@@ -5,6 +5,8 @@
   "setup_commands": [
     "mkdir -p projects/gphotos-video-cleaner",
     "echo 'google-api-python-client\ngoogle-auth-httplib2\ngoogle-auth-oauthlib' > projects/gphotos-video-cleaner/requirements.txt",
-    "cd projects/gphotos-video-cleaner && pip install -r requirements.txt"
-  ]
+    "cd projects/gphotos-video-cleaner && pip install -r requirements.txt",
+    "pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib"
+  ],
+  "preview_command": ""
 }

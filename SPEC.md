@@ -1,13 +1,19 @@
-# Specification
+# gphotos-video-cleaner
 
-## Feature
-Add a `/stats` command to the chat bot that displays:
-- Total orders processed
-- Overall pass rate
-- Orders processed per model
+## Voice Note Response
+Yes, I can hear your voice note clearly! Right now we are working on **`gphotos-video-cleaner`**, a Python CLI tool designed to scan a Google Photos library, identify old high-resolution videos, and simulate bulk deletion only after explicit user approval.
 
-## Implementation Details
-1. Update the message handling logic (e.g., in `engine/chat_api.py` or `engine/chat_harness.py`) to intercept the `/stats` command.
-2. Calculate the statistics from the existing orders data source (database, JSON, or in-memory store).
-3. Format the statistics into a readable text response.
-4. Return the formatted string when `/stats` is received.
+## Specification
+Update `projects/gphotos-video-cleaner/cleaner.py` to expose a project status helper and CLI flag while preserving all existing Google Photos video cleaning functionality:
+
+1. **`get_project_status()` function** in `projects/gphotos-video-cleaner/cleaner.py`:
+   - Returns a dictionary containing:
+     - `"project"`: `"gphotos-video-cleaner"`
+     - `"voice_over_received"`: `True`
+     - `"summary"`: human-readable description stating we are working on the Google Photos old/high-resolution video cleaner CLI with simulated bulk deletion after user approval.
+2. **`--status` CLI flag** in `projects/gphotos-video-cleaner/cleaner.py`:
+   - Running `python cleaner.py --status` prints a clear status message including `gphotos-video-cleaner` and a summary of what the tool is currently working on (identifying old, high-resolution videos in Google Photos and simulating bulk deletion), and exits with code `0` without requiring Google OAuth credentials.
+
+## Exact File Paths
+- `projects/gphotos-video-cleaner/cleaner.py`
+- `projects/gphotos-video-cleaner/requirements.txt`

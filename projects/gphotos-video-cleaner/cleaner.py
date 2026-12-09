@@ -1,9 +1,32 @@
+import argparse
 import datetime
-from googleapiclient.discovery import build
+import sys
+
+try:
+    from googleapiclient.discovery import build
+except ImportError:
+    build = None
+
+
+def get_project_status():
+    return {
+        "project": "gphotos-video-cleaner",
+        "voice_over_received": True,
+        "summary": (
+            "Currently working on the gphotos-video-cleaner CLI tool to scan a "
+            "Google Photos library, identify old high-resolution videos, and "
+            "perform simulated bulk deletion only after explicit user approval."
+        ),
+    }
+
 
 class GPhotosCleaner:
     def __init__(self, credentials):
-        self.service = build('photoslibrary', 'v1', credentials=credentials, static_discovery=False)
+        if build is None:
+            from googleapiclient.discovery import build as _build
+            self.service = _build('photoslibrary', 'v1', credentials=credentials, static_discovery=False)
+        else:
+            self.service = build('photoslibrary', 'v1', credentials=credentials, static_discovery=False)
 
     def get_heavy_outdated_videos(self, older_than_days=365, min_pixels=2073600):
         videos = []
@@ -63,3 +86,29 @@ class GPhotosCleaner:
         if response.strip().lower() == 'y':
             video_ids = [video['id'] for video in videos]
             self.delete_videos(video_ids)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Google Photos old/high-resolution video cleaner CLI."
+    )
+    parser.add_argument(
+        "--status",
+        action="store_true",
+        help="Print the current project status and exit.",
+    )
+    args = parser.parse_args(argv)
+
+    if args.status:
+        status = get_project_status()
+        print(f"Project: {status['project']}")
+        print(f"Voice over received: {status['voice_over_received']}")
+        print(f"Summary: {status['summary']}")
+        return 0
+
+    parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
