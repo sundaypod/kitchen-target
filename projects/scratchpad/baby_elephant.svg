@@ -1,55 +1,11 @@
-<svg width="400" height="400" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <!-- Baby Elephant Illustration -->
-
-    <!-- Body (main mass) -->
-    <g id="body">
-        <ellipse cx="50" cy="65" rx="40" ry="30" fill="#A9A9A9" stroke="#696969" stroke-width="2"/>
-    </g>
-
-    <!-- Head and Trunk -->
-    <g id="head">
-        <!-- Head shape (part of the body ellipse, but we can refine it) -->
-        <circle cx="50" cy="45" r="35" fill="#A9A9A9" stroke="#696969" stroke-width="2"/>
-
-        <!-- Trunk -->
-        <path d="M 50 55 Q 65 70, 55 85 L 50 75 Z" fill="#A9A9A9" stroke="#696969" stroke-width="1"/>
-        <!-- Trunk detail/tip -->
-        <circle cx="55" cy="85" r="3" fill="#808080"/>
-    </g>
-
-    <!-- Ears -->
-    <g id="ears">
-        <!-- Left Ear -->
-        <path d="M 20 30 Q 10 10, 35 30 Q 25 45, 20 30 Z" fill="#C0C0C0" stroke="#696969" stroke-width="1"/>
-        <!-- Right Ear -->
-        <path d="M 80 30 Q 90 10, 65 30 Q 75 45, 80 30 Z" fill="#C0C0C0" stroke="#696969" stroke-width="1"/>
-    </g>
-
-    <!-- Eyes -->
-    <g id="eyes">
-        <!-- Eye (Left) -->
-        <circle cx="38" cy="40" r="3" fill="black"/>
-        <!-- Eye (Right) -->
-        <circle cx="62" cy="40" r="3" fill="black"/>
-    </g>
-
-    <!-- Legs (simplified blocks) -->
-    <g id="legs">
-        <rect x="35" y="75" width="10" height="20" fill="#A9A9A9"/>
-        <rect x="55" y="75" width="10" height="20" fill="#A9A9A9"/>
-        <rect x="35" y="95" width="10" height="5" fill="#A9A9A9"/>
-        <rect x="55" y="95" width="10" height="5" fill="#A9A9A9"/>
-    </g>
-
-    <!-- Tail -->
-    <g id="tail">
-        <path d="M 90 55 Q 95 65, 85 75 Q 90 85, 85 75 Z" fill="#A9A9A9"/>
-    </g>
-
-    <!-- Optional: Outline/Detailing -->
-    <g id="outline" stroke="#333333" stroke-width="1" fill="none">
-        <!-- Re-draw main body shape for a clean outline -->
-        <ellipse cx="50" cy="65" rx="40" ry="30"/>
-    </g>
-
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Body of the baby elephant -->
+  <ellipse cx="150" cy="100" rx="100" ry="50" fill="#FF0000"/>
+  
+  <!-- Head/Trunk (optional, keeping structure simple) -->
+  <path d="M 150 50 L 130 80 L 170 80 Z" fill="#AAAAAA"/>
+  
+  <!-- Legs (optional) -->
+  <rect x="100" y="150" width="10" height="50" fill="#AAAAAA"/>
+  <rect x="190" y="150" width="10" height="50" fill="#AAAAAA"/>
 </svg>
