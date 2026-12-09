@@ -1,12 +1,7 @@
-# Baby Elephant SVG
+# Scratchpad: Update baby_elephant.svg
 
-## Overview
-Create a cute, scalable vector graphic (SVG) illustration of a baby elephant.
+## Requirement
+- Update `projects/scratchpad/baby_elephant.svg` so that the body `<ellipse>` element has `fill="#FF0000"`.
 
-## File Paths
-- `projects/scratchpad/baby_elephant.svg`: Standalone SVG file depicting a baby elephant.
-
-## Requirements
-1. Valid XML document with `<svg>` root element and `xmlns="http://www.w3.org/2000/svg"`.
-2. Explicit `viewBox`, `width`, and `height` attributes.
-3. Contains grouped vector shapes (`<g>`, `<path>`, `<circle>`, `<ellipse>`) forming a recognizable baby elephant (head, big ears, curved trunk, body, legs, tail, and eyes).
+## Files
+- `projects/scratchpad/baby_elephant.svg`
