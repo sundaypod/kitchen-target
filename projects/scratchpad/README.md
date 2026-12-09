@@ -1,15 +1,15 @@
 # Scratchpad
 
-This is a scratchpad project for experimentation and development.
+[![Scratchpad Logo](logo.svg)](logo.svg)
 
-## Purpose
+Scratchpad is a dedicated, transient workspace designed for rapid capture, iteration, and organization of ideas. It functions as a digital notepad for quick notes, code snippets, mental models, and debugging thoughts before they are committed elsewhere.
 
-This project serves as a flexible workspace for:
-- Testing new ideas and concepts
-- Experimenting with different technologies
-- Prototyping features
-- Learning and exploring code
+## Overview
+This project provides a clean, low-friction environment to capture and manipulate information in its rawest form.
 
 ## Usage
-
-Feel free to add and modify files as needed for your development work. This is a safe space for iteration and experimentation.
+Use Scratchpad when you need a place to:
+- Draft ideas quickly.
+- Test small code segments.
+- Outline complex structures.
+- Brainstorm without worrying about permanence.
