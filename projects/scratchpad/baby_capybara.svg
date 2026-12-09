@@ -1,0 +1,28 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <!-- Body (Main shape) -->
+    <ellipse cx="200" cy="180" rx="150" ry="100" fill="#A0785A" stroke="#70503A" stroke-width="3"/>
+
+    <!-- Head detail/Snout -->
+    <ellipse cx="200" cy="150" rx="100" ry="80" fill="#C2997E" stroke="#906A4A" stroke-width="2"/>
+
+    <!-- Left Ear -->
+    <circle cx="150" cy="90" r="25" fill="#A0785A" stroke="#70503A" stroke-width="2"/>
+    <!-- Right Ear -->
+    <circle cx="250" cy="90" r="25" fill="#A0785A" stroke="#70503A" stroke-width="2"/>
+
+    <!-- Eyes -->
+    <circle cx="175" cy="150" r="10" fill="black"/>
+    <circle cx="225" cy="150" r="10" fill="black"/>
+
+    <!-- Nose/Snout detail -->
+    <path d="M 200 170 L 190 190 L 210 190 Z" fill="#8B4513"/>
+
+    <!-- Legs (simplified view) -->
+    <rect x="120" y="260" width="30" height="40" rx="5" fill="#A0785A"/>
+    <rect x="250" y="260" width="30" height="40" rx="5" fill="#A0785A"/>
+    <rect x="100" y="270" width="40" height="30" rx="5" fill="#A0785A"/>
+    <rect x="230" y="270" width="40" height="30" rx="5" fill="#A0785A"/>
+
+    <!-- Optional subtle shading on body -->
+    <ellipse cx="170" cy="180" rx="150" ry="100" fill="none" stroke="#D2B48C" stroke-width="1"/>
+</svg>
