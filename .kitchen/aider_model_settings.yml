@@ -4,3 +4,6 @@
   max_input_tokens: 24576
   max_output_tokens: 8192
   streaming: false
+  extra_params:
+    chat_template_kwargs:
+      enable_thinking: false
