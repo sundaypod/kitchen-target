@@ -7,9 +7,13 @@ DEFAULT_DB_PATH = "projects/scratchpad/todos.db"
 
 def get_db_path(env_var_name="TODO_DB_PATH") -> str:
     """Reads the database path from environment variable or returns default."""
-    # In a real scenario, we'd check os.environ.get(env_var_name)
-    # For simplicity in this initial implementation, we stick to the default.
-    return DEFAULT_DB_PATH
+    # Default path is relative to the script location
+    default_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "todos.db"))
+    
+    # Check environment variable first
+    if os.environ.get(env_var_name):
+        return os.environ[env_var_name]
+    return default_path
 
 def init_db(db_path: str = None) -> None:
     """Initializes the SQLite database and creates the todos table if it doesn't exist."""
@@ -48,7 +52,7 @@ def add_todo(title: str, db_path: str = None) -> dict:
     conn.close()
     
     # Retrieve the newly added item to return it
-    return {"id": cursor.lastrowid, "title": title, "completed": 0, "created_at": now}
+    return {"id": cursor.lastrowid, "title": title, "completed": False, "created_at": now}
 
 def list_todos(completed: bool = None, db_path: str = None) -> list[dict]:
     """Lists todos, optionally filtered by completion status."""
@@ -68,7 +72,12 @@ def list_todos(completed: bool = None, db_path: str = None) -> list[dict]:
     conn.close()
     
     # Convert sqlite3.Row objects to standard dicts
-    return [dict(row) for row in rows]
+    result = []
+    for row in rows:
+        item = dict(row)
+        item["completed"] = bool(item["completed"])
+        result.append(item)
+    return result
 
 def get_todo(todo_id: int, db_path: str = None) -> dict | None:
     """Retrieves a single todo item by its ID."""
@@ -112,7 +121,7 @@ def toggle_todo(todo_id: int, db_path: str = None) -> dict | None:
     conn.close()
     
     # Return the updated object structure
-    return {"id": todo_id, "title": row[0], "completed": new_completed}
+    return {"id": todo_id, "title": row[0], "completed": bool(new_completed)}
 
 def delete_todo(todo_id: int, db_path: str = None) -> bool:
     """Deletes a todo item by its ID."""
