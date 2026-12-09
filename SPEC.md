@@ -1,17 +1,6 @@
-# Baby Elephant SVG Specification
+# Baby Capybara SVG
 
-## Target File
-- `projects/scratchpad/baby_elephant.svg`
+Create a clean, cute vector illustration of a baby capybara.
 
-## Requirements
-- Valid, well-formed SVG XML with a root `<svg>` element and a valid `viewBox` attribute.
-- Cute, recognizable vector illustration of a baby elephant.
-- Must include clearly structured/labeled SVG elements or groups (`id` attributes) for:
-  - `body`
-  - `head`
-  - `ears` (or two ear elements/groups)
-  - `trunk` (curved `<path>`)
-  - `eyes`
-  - `legs` (four legs)
-  - `tail`
-- Uses rich vector shapes (`<path>`, `<ellipse>`, `<circle>`, `<g>`) with cohesive colors and shading.
+## Deliverable
+- `projects/scratchpad/baby_capybara.svg`: A valid standalone SVG file (`xmlns="http://www.w3.org/2000/svg"`) with a defined `viewBox`, featuring a baby capybara composed of multiple vector shapes (body, head, ears, eyes, nose/snout, legs, and optional shading/details).
