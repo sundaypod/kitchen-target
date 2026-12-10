@@ -50,16 +50,27 @@
                 const data = await response.json();
 
                 if (response.ok) {
-                    // Success: Display detailed status
-                    let details = `--- PNR Status for ${data.pnr} ---\n`;
-                    details += `Train: ${data.train_name} (${data.train_number})\n`;
-                    details += `Route: ${data.from_station} to ${data.to_station}\n`;
-                    details += `Journey Date: ${data.date_of_journey}\n`;
-                    details += `Chart Status: ${data.chart_prepared ? 'Yes' : 'No'}\n`;
-                    details += `Overall Status: ${data.overall_status}\n`;
-                    details += `Confirmation Probability: ${data.confirmation_probability}\n`;
-                    details += `Passengers: ${data.passengers.length}\n`;
-                    details += `Source: ${data.source}`;
+                    const pnrValue = data.pnr || pnr;
+                    const trainName = data.train_name || 'N/A';
+                    const trainNumber = data.train_number || 'N/A';
+                    const boardingStation = data.boarding_station || data.from_station || data.boarding_point || 'N/A';
+                    const destinationStation = data.destination_station || data.to_station || data.destination || 'N/A';
+                    const journeyDate = data.journey_date || data.date_of_journey || 'Date Not Available';
+                    const chartStatus = data.chart_status || (typeof data.chart_prepared === 'boolean' ? (data.chart_prepared ? 'Yes' : 'No') : 'N/A');
+                    const overallStatus = data.overall_status || 'Status Unknown';
+                    const confirmationProbability = data.confirmation_probability || 'N/A';
+                    const passengers = Array.isArray(data.passengers) ? data.passengers : [];
+                    const source = data.source || 'api.irctc.dev';
+
+                    let details = `--- PNR Status for ${pnrValue} ---\n`;
+                    details += `Train: ${trainName} (${trainNumber})\n`;
+                    details += `Route: ${boardingStation} to ${destinationStation}\n`;
+                    details += `Journey Date: ${journeyDate}\n`;
+                    details += `Chart Status: ${chartStatus}\n`;
+                    details += `Overall Status: ${overallStatus}\n`;
+                    details += `Confirmation Probability: ${confirmationProbability}\n`;
+                    details += `Passengers: ${passengers.length}\n`;
+                    details += `Source: ${source}`;
                     resultDiv.textContent = details;
                     resultDiv.className = 'success';
                 } else {
