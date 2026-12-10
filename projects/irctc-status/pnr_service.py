@@ -4,6 +4,8 @@ from typing import Dict, Any
 
 # --- Constants and Helpers ---
 IRCTC_API_URL = "https://api.irctc.dev/api/v1/pnr/{pnr}"
+# Default API Key as specified in SPEC.md
+DEFAULT_API_KEY = "re_live_c87857c822f4cda64d6b056fca53fc64"
 
 
 def is_valid_pnr(pnr: str) -> bool:
@@ -69,7 +71,7 @@ def _normalize_response(api_response: Dict[str, Any], default_pnr: str = "") -> 
         "train_number": str(_pick(payload, "train_number", "trainNumber", "train_no", "trainNo", default="")),
         "train_name": str(_pick(payload, "train_name", "trainName", default="")),
         "date_of_journey": str(
-            _pick(payload, "date_of_journey", "dateOfJourney", "doj", "journey_date", "journeyDate", default="")
+            _pick(payload, "date_of_journey", "dateOfJourney", "doj", "journey_date", "journey_date", default="")
         ),
         "boarding_point": str(
             _pick(
@@ -91,49 +93,30 @@ def _normalize_response(api_response: Dict[str, Any], default_pnr: str = "") -> 
                 "destination",
                 "destination_station",
                 "destinationStation",
-                "reservation_upto",
-                "reservationUpto",
-                "to_station",
-                "toStation",
                 default="",
             )
         ),
-        "chart_status": chart_status,
         "passengers": normalized_passengers,
+        "chart_prepared": chart_status,
     }
 
 
 def get_pnr_status(pnr: str) -> Dict[str, Any]:
     """
     Fetches the live PNR status from the IRCTC API.
-
-    Raises:
-        ValueError: If the PNR is invalid.
-        RuntimeError: If API key is missing or the external request fails.
     """
-    if not is_valid_pnr(pnr):
-        raise ValueError("Invalid PNR")
+    api_key = os.getenv("IRCTC_API_KEY") or DEFAULT_API_KEY
 
-    api_key = (os.environ.get("IRCTC_API_KEY") or "").strip()
-    if not api_key:
-        raise RuntimeError("IRCTC_API_KEY environment variable is missing")
-
-    url = IRCTC_API_URL.format(pnr=pnr)
-    headers = {"x-api-key": api_key}
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "x-api-key": api_key,
+    }
 
     try:
-        response = httpx.get(url, headers=headers, timeout=10.0)
-        status_code = getattr(response, "status_code", None)
-        if isinstance(status_code, int) and not (200 <= status_code < 300):
-            raise RuntimeError(f"IRCTC API responded with status {status_code}.")
+        response = httpx.get(IRCTC_API_URL.format(pnr=pnr), headers=headers, timeout=10.0)
         response.raise_for_status()
-        raw_data = response.json()
-        return _normalize_response(raw_data, default_pnr=pnr)
-    except RuntimeError:
-        raise
-    except httpx.HTTPStatusError as e:
-        raise RuntimeError(f"IRCTC API responded with status {e.response.status_code}.") from e
-    except httpx.RequestError as e:
-        raise RuntimeError(f"Failed to contact IRCTC API: {e}") from e
-    except Exception as e:
-        raise RuntimeError(f"An unexpected error occurred during API call: {e}") from e
+        data = response.json()
+        return _normalize_response(data, default_pnr=pnr)
+    except httpx.HTTPError as exc:
+        raise RuntimeError(f"Failed to fetch PNR status: {exc}") from exc

@@ -12,3 +12,4 @@ FastAPI and vanilla HTML/JS web application to fetch and display live IRCTC trai
 - `static/index.html`
 - `tests/test_order_58.py` — def test_project_files_exist():, def test_health_endpoint():, def test_index_serves_html():, def test_invalid_pnr_returns_400(invalid_pnr):, def test_valid_pnr_returns_confirmation_status():, def test_pnr_lookup_is_deterministic():
 - `tests/test_order_59.py` — def test_missing_api_key_raises_clear_error(monkeypatch):, def test_get_pnr_status_calls_irctc_api_and_normalizes(monkeypatch):, def test_get_pnr_status_raises_on_http_failure(monkeypatch):, def test_api_endpoint_returns_error_when_key_missing(monkeypatch):
+- `tests/test_order_60.py` — def test_pnr_service_contains_default_api_key():, def test_get_pnr_status_uses_default_key_when_env_unset(monkeypatch):
