@@ -1,6 +1,6 @@
 {
   "slug": "irctc-status",
-  "description": "FastAPI and vanilla HTML/JS web application to fetch and display IRCTC train ticket PNR confirmation status with deterministic simulation fallback.",
+  "description": "FastAPI and vanilla HTML/JS web application to fetch and display live IRCTC train ticket PNR confirmation status via api.irctc.dev.",
   "system_packages": [],
   "setup_commands": [
     "pip install fastapi uvicorn httpx"
