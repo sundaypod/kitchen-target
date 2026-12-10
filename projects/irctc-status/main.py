@@ -1,7 +1,6 @@
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import FileResponse, HTMLResponse
-
 from pnr_service import get_pnr_status, is_valid_pnr
 
 app = FastAPI(title="IRCTC PNR Status")
@@ -29,4 +28,13 @@ def lookup_pnr(pnr: str):
             status_code=400,
             detail="Invalid PNR. Please provide a valid 10-digit numeric PNR.",
         )
-    return get_pnr_status(pnr)
+
+    try:
+        result = get_pnr_status(pnr)
+        return result
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    except RuntimeError as e:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(e))

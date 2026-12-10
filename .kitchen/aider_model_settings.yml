@@ -1,9 +1,6 @@
-- name: openai/mlx-community/gemma-4-e4b-it-4bit
-  edit_format: whole
+- name: openai/google/gemini-4-hydrogen
+  edit_format: diff
   use_repo_map: false
-  max_input_tokens: 24576
-  max_output_tokens: 8192
+  max_input_tokens: 128000
+  max_output_tokens: 16384
   streaming: false
-  extra_params:
-    chat_template_kwargs:
-      enable_thinking: false
