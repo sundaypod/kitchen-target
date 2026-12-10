@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC PNR Status</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #0056b3; }
+        form { display: flex; margin-bottom: 20px; }
+        input[type="text"] { padding: 10px; border: 1px solid #ccc; border-radius: 4px 0 0 4px; font-size: 16px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 0 4px 4px 0; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        #result { margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; background-color: #e9ecef; white-space: pre-wrap; }
+        .loading { color: orange; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IRCTC PNR Status Checker</h1>
+        <form id="pnrForm">
+            <input type="text" id="pnrInput" placeholder="Enter 10-digit PNR" maxlength="10" required>
+            <button type="submit">Check Status</button>
+        </form>
+        <div id="result">Enter a PNR and click Check Status to see the details.</div>
+    </div>
+
+    <script>
+        const form = document.getElementById('pnrForm');
+        const pnrInput = document.getElementById('pnrInput');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pnr = pnrInput.value.trim();
+            if (pnr.length !== 10 || !/^\d{10}$/.test(pnr)) {
+                resultDiv.textContent = "Error: Please enter a valid 10-digit PNR.";
+                resultDiv.className = 'error';
+                return;
+            }
+
+            resultDiv.textContent = "Fetching status...";
+            resultDiv.className = 'loading';
+
+            try {
+                const response = await fetch(`/api/pnr/${pnr}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Success: Display detailed status
+                    let details = `--- PNR Status for ${data.pnr} ---\n`;
+                    details += `Train: ${data.train_name} (${data.train_number})\n`;
+                    details += `Route: ${data.from_station} to ${data.to_station}\n`;
+                    details += `Journey Date: ${data.date_of_journey}\n`;
+                    details += `Chart Status: ${data.chart_prepared ? 'Yes' : 'No'}\n`;
+                    details += `Overall Status: ${data.overall_status}\n`;
+                    details += `Confirmation Probability: ${data.confirmation_probability}\n`;
+                    details += `Passengers: ${data.passengers.length}\n`;
+                    details += `Source: ${data.source}`;
+                    resultDiv.textContent = details;
+                    resultDiv.className = 'success';
+                } else {
+                    // Error from API (e.g., 400 Bad Request)
+                    resultDiv.textContent = `Error: ${data.detail || 'Unknown error occurred.'}`;
+                    resultDiv.className = 'error';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                resultDiv.textContent = "Network Error: Could not connect to the backend service.";
+                resultDiv.className = 'error';
+            }
+        });
+    </script>
+</body>
+</html>
