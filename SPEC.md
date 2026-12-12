@@ -1,6 +1,4 @@
-# Photo Resizer SEO Ideas Markdown
+# Curl Google Script
 
-Save the provided SEO titles, meta descriptions, programmatic formula, examples by search intent, and search trends for the Photo Resizer Tool into `projects/scratchpad/photo_resizer_seo_ideas.md`.
-
-## Deliverables
-- `projects/scratchpad/photo_resizer_seo_ideas.md`: Markdown file containing the complete SEO notes.
+## Deliverable
+- `projects/scratchpad/curl_google.sh`: Executable bash script that performs `curl -sSL https://www.google.com` and prints the HTML response to stdout.
