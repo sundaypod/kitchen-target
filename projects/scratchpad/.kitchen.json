@@ -1,7 +1,9 @@
 {
   "slug": "scratchpad",
   "description": "Default workspace for one-off scripts, quick utilities, and throwaway tasks",
-  "system_packages": [],
+  "system_packages": [
+    "curl"
+  ],
   "setup_commands": [
     "pip install numpy==1.26.4 matplotlib",
     "pip install matplotlib",
